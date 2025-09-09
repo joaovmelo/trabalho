@@ -1,16 +1,17 @@
 package FreezyMonster.sprite;
 
+import spriteframework.Commons;
 import spriteframework.sprite.Player;
-import spriteframework.sprite.Sprite;
-
-import javax.swing.*;
+import javax.swing.ImageIcon;
 import java.awt.event.KeyEvent;
 
 public class FreezyMonsterPlayer extends Player {
     public FreezyMonsterPlayer() {
         loadImage();
         getImageDimensions();
+        resetState();
     }
+
     @Override
     public void keyPressed(KeyEvent e){
         super.keyPressed(e);
@@ -41,6 +42,16 @@ public class FreezyMonsterPlayer extends Player {
         setWidth(ii.getImage().getWidth(null));
         setImage(ii.getImage());
     }
-
-
+    
+    @Override
+    public void act() {
+        super.act(); 
+        y += dy; 
+        if (y <= 2) {
+            y = 2;
+        }
+        if (y >= Commons.BOARD_HEIGHT - 2 * imageHeight) {
+            y = Commons.BOARD_HEIGHT - 2 * imageHeight;
+        }
+    }
 }
